@@ -7,8 +7,8 @@ Personal portfolio of Charles Mahoudeau. Static site built with Nuxt, served by 
 - Nuxt 4 with `future.compatibilityVersion: 5`: write code the Nuxt 5 way and do not add flags that opt back into Nuxt 4 behavior.
 - pnpm 12 (`packageManager`), Node 26 (`.nvmrc`).
 - TypeScript 6. Do not move to TypeScript 7 yet: `vue-tsc` and `typescript-eslint` do not support it (Renovate is capped too).
-- Tailwind CSS v4: CSS-first config in `app/assets/css/main.css`, no `tailwind.config`. Dark mode uses the `.dark` class set by `@nuxtjs/color-mode`.
-- Modules: `@nuxt/content` v3, `@nuxtjs/i18n`, `@nuxt/image`, `@nuxt/icon`, `@nuxt/fonts`, `@nuxtjs/seo` (sitemap, robots, schema.org; OG images are disabled until a renderer and template exist), `@nuxtjs/color-mode`.
+- Tailwind CSS v4: CSS-first config in `app/assets/css/main.css`, no `tailwind.config`. The site is dark only: there is no light theme and no color-mode module.
+- Modules: `@nuxt/content` v3, `@nuxtjs/i18n`, `@nuxt/image`, `@nuxt/icon`, `@nuxt/fonts`, `@nuxtjs/seo` (sitemap, robots, schema.org; OG images are disabled until a renderer and template exist).
 - Lint with `@nuxt/eslint` (flat config, stylistic rules off) and format with Prettier (+ Tailwind class sorting).
 - Tests: Vitest with two projects. `test/unit` runs in Node; `test/nuxt` runs in the Nuxt environment (`mountSuspended`).
 
@@ -44,9 +44,21 @@ Before declaring work done, run `pnpm lint && pnpm typecheck && pnpm test`, and 
 - **Images**: use `<NuxtImg>`/`<NuxtPicture>` with explicit `sizes`. Image variants are deliberately limited (avif/webp, screens sm–xl); do not add screens without a reason.
 - **Icons**: `<Icon name="collection:name" />` (Iconify).
 
+## Design system
+
+The visual direction is an industrial heads-up display: near-black ground, large wide uppercase display type, hazard yellow as a rare signal, cyan only for mono/terminal text, red only for tiny accents. Mostly black and type; effects stay subtle.
+
+- **Tokens** live in the `@theme` block of `app/assets/css/main.css`. Tailwind's default palette, font sizes, radii and shadows are reset, so only our tokens exist (`bg-ink`, `text-fg-muted`, `text-display`, `max-w-page`…). Never use raw hex values or arbitrary values (`text-[#…]`, `w-[37px]`); add a token instead.
+- **Fonts**: Goldman (`font-display`, bold, headings), IBM Plex Sans (`font-sans`, body), Share Tech Mono (`font-mono`, labels and metadata). Declared in `fonts.families` in `nuxt.config.ts`; add weights there.
+- **Utilities**: `chamfer-sm|md|lg` (cut corners; no rounded corners anywhere), `slant`, `scanlines`, `scanlines-cyan`, `hazard-stripes`, `animate-glitch`, `animate-blink`. Always write animations as `motion-safe:animate-*`; glitch only on bright text. Tailwind only sees literal class names: never build them with string templates.
+- **Contrast**: new color pairings go in `contrastPairs` (`app/utils/design-tokens.ts`); `test/unit/design-tokens.test.ts` fails if one drops below AA.
+- **Components** in `app/components/ui/` (`<UiButton>`, `<UiSectionHeading>`, `<UiTerminalPanel>`): reuse them before writing new markup, and put new shared patterns there.
+- **Styleguide**: `/en/styleguide` in `pnpm dev` shows every token and component. It is dev-only (removed from builds by the inline module in `nuxt.config.ts`) and English-only. Add each new token or `ui/` component to it.
+- **Behavior**: if an interactive pattern needs real ARIA behavior (tabs, menus), use Reka UI wrapped in a `ui/` component; prefer native `<details>`, `<dialog>` and `popover` when they suffice.
+
 ## Design and content
 
-- Accessibility: semantic HTML, one `h1` per page, visible focus states, a WCAG AA contrast ratio in both light and dark mode, and `alt` text on every meaningful image (translated).
+- Accessibility: semantic HTML, one `h1` per page, visible focus states, a WCAG AA contrast ratio (only use color pairs listed in `contrastPairs`), and `alt` text on every meaningful image (translated).
 - Performance: keep client JS minimal. Prefer CSS over JS for effects, do not add heavy dependencies for small gains, and serve all fonts through `@nuxt/fonts` (self-hosted).
 - SEO: every page sets a `title` and `description` (from content frontmatter or `useSeoMeta`), in both locales. The canonical host is `https://mahoudeau.eu`.
 - Tone: professional, concise, first person. French and English versions say the same thing, but each reads naturally rather than as a literal translation.
