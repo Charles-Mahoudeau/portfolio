@@ -1,0 +1,14 @@
+order: 4
+featured: true
+name: 'AREA'
+stack: 'TypeScript, NestJS, Vue 3, Kotlin'
+description:
+  en: 'An automation platform in the spirit of IFTTT: an event in one service triggers actions in others. NestJS server, Vue web client, Android app.'
+  fr: 'Une plateforme d’automatisation dans l’esprit d’IFTTT : un événement dans un service déclenche des actions dans d’autres. Serveur NestJS, client web Vue, application Android.'
+terminal:
+  title: 'workflow'
+  lines:
+    - text: 'action    mail     new email'
+    - text: 'reaction  storage  save attachment'
+      highlight: true
+    - text: 'reaction  chat     post a message'

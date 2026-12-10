@@ -1,0 +1,17 @@
+order: 3
+featured: true
+name: 'Sensai'
+stack: 'Python, Ollama, Docker'
+description:
+  en: 'A local math tutor: it explains how to approach a problem, then solves it step by step. It runs offline through Ollama.'
+  fr: 'Un tuteur de maths local : il explique comment aborder un exercice, puis le résout étape par étape. Il tourne hors ligne grâce à Ollama.'
+terminal:
+  title: 'sensai'
+  lines:
+    - text: 'you    > Solve x² - 5x + 6 = 0'
+    - text: ''
+    - text: 'sensai > Factor it: (x - 2)(x - 3) = 0'
+      highlight: true
+    - text: '         so x = 2 or x = 3'
+    - text: ''
+    - text: 'you    > _'

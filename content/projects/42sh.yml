@@ -1,0 +1,16 @@
+order: 5
+featured: true
+name: '42sh'
+stack: 'C, Unix'
+description:
+  en: 'A Unix shell written in C: pipes and redirections, variables, aliases, globbing and history.'
+  fr: 'Un shell Unix écrit en C : pipes et redirections, variables, alias, globbing et historique.'
+terminal:
+  title: '42sh'
+  lines:
+    - text: '42sh> set name=world'
+    - text: '42sh> echo hello $name'
+    - text: 'hello world'
+    - text: '42sh> ls src/*.c | wc -l'
+      highlight: true
+    - text: '42sh> _'

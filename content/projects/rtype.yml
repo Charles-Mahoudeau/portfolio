@@ -1,0 +1,17 @@
+order: 2
+featured: true
+name: 'R-Type'
+stack: 'C++23, Vulkan, Luau, UDP'
+description:
+  en: 'AYLO, a C++23 game engine with a Vulkan renderer, Luau scripting and an authoritative UDP server. R-Type is one of the games it runs.'
+  fr: 'AYLO, un moteur de jeu C++23 avec un rendu Vulkan, du script Luau et un serveur UDP autoritaire. R-Type est l’un des jeux qu’il fait tourner.'
+terminal:
+  title: 'r-type_server'
+  lines:
+    - text: '$ ./r-type_server'
+    - text: ''
+    - text: '[game]  loading project.luau'
+    - text: '[net]   listening on udp/4242'
+      highlight: true
+    - text: '[net]   client 1 connected'
+    - text: '[net]   client 2 connected'
