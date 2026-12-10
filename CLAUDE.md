@@ -33,7 +33,7 @@ Before declaring work done, run `pnpm lint && pnpm typecheck && pnpm test`, and 
 - `app/`: Nuxt source (`pages/`, `components/`, `composables/`, `assets/css/main.css`).
 - `content/{fr,en}/`: Markdown pages. One collection per locale (`content_fr`, `content_en`) in `content.config.ts`. Query the collection that matches the current locale, `content_${locale}`.
 - `i18n/locales/{fr,en}.json`: UI strings.
-- `worker/index.ts`: the Cloudflare Worker. It only handles `/` (redirecting to `/fr` or `/en` from `Accept-Language`, with `fr` as the fallback); every other request is a static asset. Config is in `wrangler.jsonc`.
+- `worker/index.ts`: the Cloudflare Worker. It only handles `/` (redirecting to `/fr` or `/en` from `Accept-Language`, with `en` as the fallback, matching i18n's `defaultLocale`); every other request is a static asset. Config is in `wrangler.jsonc`.
 - `public/`: files served as-is.
 
 ## Conventions

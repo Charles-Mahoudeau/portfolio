@@ -2,7 +2,8 @@
 // Only `/` reaches this code (see `run_worker_first` in wrangler.jsonc).
 
 const LOCALES = ['fr', 'en'] as const
-const DEFAULT_LOCALE = 'fr'
+// Must match `defaultLocale` in nuxt.config.ts, which sets the x-default hreflang.
+const DEFAULT_LOCALE = 'en'
 
 export function pickLocale(acceptLanguage: string | null): string {
   const ranked = (acceptLanguage ?? '')

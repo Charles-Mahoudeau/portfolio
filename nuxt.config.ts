@@ -94,7 +94,8 @@ export default defineNuxtConfig({
   i18n: {
     baseUrl: 'https://mahoudeau.eu',
     strategy: 'prefix',
-    defaultLocale: 'fr',
+    // Also the x-default hreflang; must match DEFAULT_LOCALE in worker/index.ts.
+    defaultLocale: 'en',
     locales: [
       { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
