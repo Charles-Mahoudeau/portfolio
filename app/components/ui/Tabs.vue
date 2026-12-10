@@ -2,8 +2,10 @@
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 
 // Vertical HUD tabs: a numbered list of triggers, with a hazard yellow block that slides to
-// the active one, and a panel per item, all as tall as the tallest. Reka UI handles arrow keys, focus and ARIA. Lay out the list and panels
-// with classes on the component (they land on the root), e.g. a two-column grid.
+// the active one, and a panel per item, all as tall as the tallest. A mouse selects a tab on
+// hover; touch, pen and keyboard select on press, and Reka UI handles arrow keys, focus and
+// ARIA. Lay out the list and panels with classes on the component (they land on the root),
+// e.g. a two-column grid.
 const { items, label } = defineProps<{
   items: { value: string; label: string }[]
   /** Accessible name of the tab list. */
@@ -32,6 +34,7 @@ const activeIndex = computed(() => items.findIndex((item) => item.value === acti
         v-for="(item, i) in items"
         :key="item.value"
         :value="item.value"
+        @pointerenter="(e: PointerEvent) => e.pointerType === 'mouse' && (active = item.value)"
         class="group relative flex h-22.5 w-full cursor-pointer items-center gap-6 border-b border-line px-4 text-left transition-colors ease-snap focus-visible:-outline-offset-4 data-[state=active]:text-ink"
       >
         <span class="w-8 font-mono text-label text-fg-subtle group-data-[state=active]:text-ink">{{
