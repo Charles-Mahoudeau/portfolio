@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 
-// Vertical HUD tabs: a numbered list of triggers, the active one in hazard yellow, and a
-// panel per item, all as tall as the tallest. Reka UI handles arrow keys, focus and ARIA. Lay out the list and panels
+// Vertical HUD tabs: a numbered list of triggers, with a hazard yellow block that slides to
+// the active one, and a panel per item, all as tall as the tallest. Reka UI handles arrow keys, focus and ARIA. Lay out the list and panels
 // with classes on the component (they land on the root), e.g. a two-column grid.
 const { items, label } = defineProps<{
   items: { value: string; label: string }[]
@@ -13,16 +13,26 @@ const { items, label } = defineProps<{
 defineSlots<{ panel(props: { index: number }): unknown }>()
 
 const number = (i: number) => String(i + 1).padStart(2, '0')
+
+const active = ref(items[0]?.value)
+const activeIndex = computed(() => items.findIndex((item) => item.value === active.value))
 </script>
 
 <template>
-  <TabsRoot :default-value="items[0]?.value" orientation="vertical">
-    <TabsList :aria-label="label" class="border-t border-line">
+  <TabsRoot v-model="active" orientation="vertical">
+    <TabsList :aria-label="label" class="relative border-t border-line">
+      <!-- Every trigger is h-22.5, so the block moves one own height per index. It is set from
+           the index rather than measured (Reka's TabsIndicator) to be in the prerendered HTML. -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-22.5 bg-hazard ease-snap motion-safe:transition-transform motion-safe:duration-300"
+        :style="{ transform: `translateY(${activeIndex * 100}%)` }"
+      />
       <TabsTrigger
         v-for="(item, i) in items"
         :key="item.value"
         :value="item.value"
-        class="group flex h-22.5 w-full cursor-pointer items-center gap-6 border-b border-line px-4 text-left transition-colors ease-snap focus-visible:-outline-offset-4 data-[state=active]:bg-hazard data-[state=active]:text-ink"
+        class="group relative flex h-22.5 w-full cursor-pointer items-center gap-6 border-b border-line px-4 text-left transition-colors ease-snap focus-visible:-outline-offset-4 data-[state=active]:text-ink"
       >
         <span class="w-8 font-mono text-label text-fg-subtle group-data-[state=active]:text-ink">{{
           number(i)
