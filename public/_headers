@@ -1,0 +1,10 @@
+# Hashed build assets never change under the same name: cache them for a year. The build
+# manifests in /_nuxt/builds/ are not hashed, so they keep the default revalidation.
+/_nuxt/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/_nuxt/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/_nuxt/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+/_nuxt/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
