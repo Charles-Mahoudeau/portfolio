@@ -2,7 +2,7 @@
 import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 
 // Vertical HUD tabs: a numbered list of triggers, the active one in hazard yellow, and a
-// panel per item. Reka UI handles arrow keys, focus and ARIA. Lay out the list and panels
+// panel per item, all as tall as the tallest. Reka UI handles arrow keys, focus and ARIA. Lay out the list and panels
 // with classes on the component (they land on the root), e.g. a two-column grid.
 const { items, label } = defineProps<{
   items: { value: string; label: string }[]
@@ -39,13 +39,18 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
       </TabsTrigger>
     </TabsList>
 
-    <TabsContent
-      v-for="(item, i) in items"
-      :key="item.value"
-      :value="item.value"
-      class="bg-panel p-8 chamfer-lg"
-    >
-      <slot name="panel" :index="i" />
-    </TabsContent>
+    <!-- Every panel stays mounted in the same grid cell, so the block keeps the height of the
+         tallest one and the page below does not move when the tab changes. -->
+    <div class="grid">
+      <TabsContent
+        v-for="(item, i) in items"
+        :key="item.value"
+        :value="item.value"
+        force-mount
+        class="col-start-1 row-start-1 bg-panel p-8 chamfer-lg data-[state=inactive]:invisible"
+      >
+        <slot name="panel" :index="i" />
+      </TabsContent>
+    </div>
   </TabsRoot>
 </template>
