@@ -22,10 +22,12 @@
       "title": "Projets choisis"
     },
     "contact": {
-      "title": "Stage, projet ou événement : écrivez-\u2060moi",
+      "title": "Stage, projet ou événement : écrivez-⁠moi",
       "copy": "Copier l’adresse",
       "copied": "Copiée",
-      "backToTop": "Haut de page"
+      "backToTop": "Haut de page",
+      "cv": "CV",
+      "cvFormat": "PDF"
     }
   }
 }

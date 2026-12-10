@@ -25,7 +25,9 @@
       "title": "Get in touch, for internships, projects or events",
       "copy": "Copy address",
       "copied": "Copied",
-      "backToTop": "Back to top"
+      "backToTop": "Back to top",
+      "cv": "Résumé",
+      "cvFormat": "PDF, in French"
     }
   }
 }

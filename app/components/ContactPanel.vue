@@ -3,6 +3,21 @@ const { t } = useI18n()
 const { contact } = useAppConfig()
 const [emailUser, emailDomain] = contact.email.split('@')
 
+const links = computed(() => [
+  { label: 'GitHub', value: `@${contact.github}`, href: `https://github.com/${contact.github}` },
+  {
+    label: 'LinkedIn',
+    value: `in/${contact.linkedin}`,
+    href: `https://www.linkedin.com/in/${contact.linkedin}/`,
+  },
+  {
+    label: t('home.contact.cv'),
+    value: t('home.contact.cvFormat'),
+    href: contact.cv,
+    hreflang: 'fr',
+  },
+])
+
 const copied = ref(false)
 let reset: ReturnType<typeof setTimeout> | undefined
 
@@ -38,13 +53,14 @@ async function copy() {
         <span class="sr-only" aria-live="polite">{{ copied ? t('home.contact.copied') : '' }}</span>
       </div>
       <ul class="mt-10 grid gap-8 sm:grid-cols-3">
-        <li>
+        <li v-for="link in links" :key="link.href">
           <a
-            :href="`https://github.com/${contact.github}`"
+            :href="link.href"
+            :hreflang="link.hreflang"
             class="block py-2 underline-offset-6 hover:underline"
           >
-            <span class="block font-mono text-label">GitHub</span>
-            <span class="mt-2 block text-subtitle">@{{ contact.github }}</span>
+            <span class="block font-mono text-label">{{ link.label }}</span>
+            <span class="mt-2 block text-subtitle">{{ link.value }}</span>
           </a>
         </li>
       </ul>
