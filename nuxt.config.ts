@@ -11,6 +11,14 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
     '@nuxt/content',
+    // The styleguide is a dev tool: drop it (and its localized routes) outside `nuxt dev`.
+    (_, nuxt) => {
+      if (nuxt.options.dev) return
+      nuxt.hook('pages:resolved', (pages) => {
+        const keep = pages.filter((page) => !page.file?.endsWith('/pages/styleguide.vue'))
+        pages.splice(0, pages.length, ...keep)
+      })
+    },
   ],
 
   devtools: { enabled: true },
