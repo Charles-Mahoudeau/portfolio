@@ -5,6 +5,8 @@ stack: 'C++23, Vulkan, Luau, UDP'
 description:
   en: 'AYLO, a C++23 game engine with a Vulkan renderer, Luau scripting and an authoritative UDP server. R-Type is one of the games it runs.'
   fr: 'AYLO, un moteur de jeu C++23 avec un rendu Vulkan, du script Luau et un serveur UDP autoritaire. R-Type est l’un des jeux qu’il fait tourner.'
+links:
+  - { label: 'GitHub', url: 'https://github.com/Charles-Mahoudeau/rtype' }
 terminal:
   title: 'r-type_server'
   lines:

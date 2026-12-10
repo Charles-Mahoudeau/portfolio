@@ -5,6 +5,8 @@ stack: 'C, Unix'
 description:
   en: 'A Unix shell written in C: pipes and redirections, variables, aliases, globbing and history.'
   fr: 'Un shell Unix écrit en C : pipes et redirections, variables, alias, globbing et historique.'
+links:
+  - { label: 'GitHub', url: 'https://github.com/Charles-Mahoudeau/42sh' }
 terminal:
   title: '42sh'
   lines:

@@ -28,6 +28,8 @@ export const projectSchema = z.object({
   name: z.string(),
   stack: z.string(),
   description: localized,
+  // Public pages about the project: its website, its repositories. Labels are names, not translated.
+  links: z.array(strict({ label: z.string(), url: z.string().url() })).default([]),
   // Shown in the project's terminal panel: title, then lines (highlight marks the accent line).
   terminal: strict({
     title: z.string(),

@@ -5,6 +5,10 @@ stack: 'C++, ESP32, Lua, PlatformIO'
 description:
   en: 'An open-source OS for the PaxoPhone, an ESP32 phone. I ported PaxOS 8 to Windows and am the top contributor to PaxOS 9.'
   fr: 'Un OS open source pour le PaxoPhone, un téléphone à base d’ESP32. J’ai porté PaxOS 8 sous Windows et je suis le premier contributeur de PaxOS 9.'
+links:
+  - { label: 'paxo.fr', url: 'https://www.paxo.fr' }
+  - { label: 'GitHub: PaxOS 9', url: 'https://github.com/paxo-phone/PaxOS-9' }
+  - { label: 'GitHub: PaxOS 8', url: 'https://github.com/paxo-phone/PaxOS-8' }
 terminal:
   title: 'paxos-9'
   lines:

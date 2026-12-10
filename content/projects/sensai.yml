@@ -5,6 +5,8 @@ stack: 'Python, Ollama, Docker'
 description:
   en: 'A local math tutor: it explains how to approach a problem, then solves it step by step. It runs offline through Ollama.'
   fr: 'Un tuteur de maths local : il explique comment aborder un exercice, puis le résout étape par étape. Il tourne hors ligne grâce à Ollama.'
+links:
+  - { label: 'GitHub', url: 'https://github.com/Charles-Mahoudeau/sensai' }
 terminal:
   title: 'sensai'
   lines:
