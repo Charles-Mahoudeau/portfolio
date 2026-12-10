@@ -5,7 +5,9 @@ const head = useLocaleHead()
 <template>
   <Html :lang="head.htmlAttrs.lang" :dir="head.htmlAttrs.dir">
     <Body>
-      <NuxtPage />
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
       <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-50 scanlines" />
     </Body>
   </Html>

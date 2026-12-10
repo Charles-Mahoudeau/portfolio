@@ -54,7 +54,7 @@
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
 
-  --container-page: 79rem;
+  --container-page: 85rem; /* 1264px of content inside md:px-12 */
 
   --chamfer-sm: 14px;
   --chamfer-md: 20px;
@@ -174,6 +174,12 @@
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

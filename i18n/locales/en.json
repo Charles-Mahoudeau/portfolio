@@ -1,5 +1,31 @@
 {
+  "nav": {
+    "label": "Main",
+    "skip": "Skip to content",
+    "work": "Work",
+    "journey": "Journey",
+    "contact": "Contact"
+  },
   "home": {
-    "wip": "Portfolio under construction."
+    "hero": {
+      "cta": "See the work",
+      "contact": "Get in touch"
+    },
+    "about": {
+      "title": "About",
+      "toolbox": "toolbox"
+    },
+    "journey": {
+      "title": "Journey"
+    },
+    "work": {
+      "title": "Selected work"
+    },
+    "contact": {
+      "title": "Get in touch, for internships, projects or events",
+      "copy": "Copy address",
+      "copied": "Copied",
+      "backToTop": "Back to top"
+    }
   }
 }

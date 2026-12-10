@@ -1,5 +1,31 @@
 {
+  "nav": {
+    "label": "Principale",
+    "skip": "Aller au contenu",
+    "work": "Projets",
+    "journey": "Parcours",
+    "contact": "Contact"
+  },
   "home": {
-    "wip": "Portfolio en construction."
+    "hero": {
+      "cta": "Voir les projets",
+      "contact": "Me contacter"
+    },
+    "about": {
+      "title": "À propos",
+      "toolbox": "boîte à outils"
+    },
+    "journey": {
+      "title": "Parcours"
+    },
+    "work": {
+      "title": "Projets choisis"
+    },
+    "contact": {
+      "title": "Stage, projet ou événement : écrivez-moi",
+      "copy": "Copier l’adresse",
+      "copied": "Copiée",
+      "backToTop": "Haut de page"
+    }
   }
 }

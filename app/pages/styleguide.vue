@@ -11,6 +11,12 @@ const pairs = contrastPairs.map((p) => {
   return { ...p, ratio: ratio.toFixed(2), pass: ratio >= p.min }
 })
 
+const tabs = [
+  { value: 'first', label: 'First' },
+  { value: 'second', label: 'Second' },
+  { value: 'third', label: 'Third' },
+]
+
 const terminal = [
   '$ gotcha',
   '',
@@ -54,7 +60,7 @@ const type = [
 </script>
 
 <template>
-  <main class="mx-auto max-w-page px-6 py-20 md:px-12">
+  <main id="main" class="mx-auto max-w-page px-6 py-20 md:px-12">
     <p class="font-mono text-label text-fg-subtle">dev only</p>
     <h1 class="mt-4 font-display text-display font-bold uppercase">Styleguide</h1>
     <p class="mt-8 max-w-2xl text-lead font-medium text-fg-muted">
@@ -168,10 +174,29 @@ const type = [
       <div class="mt-12 max-w-2xl">
         <UiTerminalPanel title="gotcha-sh-agent">
           <!-- prettier-ignore -->
-          <div v-for="(line, i) in terminal" :key="i" :class="{ 'text-hazard': line.startsWith('search') }">{{ line || ' ' }}</div>
+          <div v-for="(line, i) in terminal" :key="i" class="whitespace-pre" :class="{ 'text-hazard': line.startsWith('search') }">{{ line || ' ' }}</div>
         </UiTerminalPanel>
       </div>
       <p class="mt-2 font-mono text-label text-fg-subtle">UiTerminalPanel</p>
+
+      <div class="mt-12 border border-line-soft">
+        <UiSection id="styleguide-section" title="Section">
+          <p class="mt-6 text-body text-fg-muted">Page section: anchor id, heading, top rule.</p>
+        </UiSection>
+      </div>
+      <p class="mt-2 font-mono text-label text-fg-subtle">UiSection</p>
+
+      <UiTabs
+        :items="tabs"
+        label="Styleguide tabs"
+        class="mt-12 grid items-start gap-10 md:grid-cols-2"
+      >
+        <template #panel="{ index }">
+          <p class="text-lead font-medium">{{ tabs[index]?.label }} panel</p>
+          <p class="mt-4 text-body text-fg-muted">Arrow keys move between tabs.</p>
+        </template>
+      </UiTabs>
+      <p class="mt-2 font-mono text-label text-fg-subtle">UiTabs (Reka UI)</p>
     </section>
 
     <section class="mt-24 bg-hazard text-ink">

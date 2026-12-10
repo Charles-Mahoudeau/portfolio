@@ -19,7 +19,7 @@ const { title, cursor = true } = defineProps<{
           <span class="h-1.25 w-3.5 bg-red" />
         </span>
       </figcaption>
-      <div class="scanlines-cyan px-6 py-5 font-mono text-code whitespace-pre-wrap text-fg-muted">
+      <div class="scanlines-cyan px-6 py-5 font-mono text-code text-fg-muted">
         <slot />
         <span v-if="cursor" aria-hidden="true" class="block text-hazard motion-safe:animate-blink"
           >█</span
