@@ -9,11 +9,12 @@ hero:
 about:
   lead: I like to understand a system down to the hardware it runs on.
 toolbox:
-  - { label: languages, value: 'C, C++, Python, TypeScript, Luau' }
-  - { label: systems, value: 'ESP32, PlatformIO, Linux, UDP' }
-  - { label: engines, value: 'Vulkan, ECS, Jolt, Luau scripting' }
-  - { label: web, value: 'NestJS, Vue 3, PostgreSQL, Docker' }
-  - { label: local ai, value: 'Ollama, Docker sandboxes' }
+  - { label: languages, value: 'C, C++, Python, TypeScript, Rust, Java, C#, Lua' }
+  - { label: systems, value: 'Linux, ESP32, PlatformIO, xmake, UDP' }
+  - { label: engines, value: Unity }
+  - { label: web, value: 'Vue, Nuxt, React, NestJS, PHP, PostgreSQL' }
+  - { label: devops, value: 'Docker, GitHub Actions, Jenkins, Ansible' }
+  - { label: ai, value: 'Ollama, OpenRouter, agent harnesses' }
 runs:
   - { label: Systems, projects: 'PaxOS, 42sh' }
   - { label: Web and AI, projects: 'AREA, Sensai' }

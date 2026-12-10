@@ -9,11 +9,12 @@ hero:
 about:
   lead: J’aime comprendre un système jusqu’au matériel sur lequel il tourne.
 toolbox:
-  - { label: langages, value: 'C, C++, Python, TypeScript, Luau' }
-  - { label: systèmes, value: 'ESP32, PlatformIO, Linux, UDP' }
-  - { label: moteurs, value: 'Vulkan, ECS, Jolt, script Luau' }
-  - { label: web, value: 'NestJS, Vue 3, PostgreSQL, Docker' }
-  - { label: ia locale, value: 'Ollama, bacs à sable Docker' }
+  - { label: langages, value: 'C, C++, Python, TypeScript, Rust, Java, C#, Lua' }
+  - { label: systèmes, value: 'Linux, ESP32, PlatformIO, xmake, UDP' }
+  - { label: moteurs, value: Unity }
+  - { label: web, value: 'Vue, Nuxt, React, NestJS, PHP, PostgreSQL' }
+  - { label: devops, value: 'Docker, GitHub Actions, Jenkins, Ansible' }
+  - { label: ia, value: 'Ollama, OpenRouter, harness d’agents' }
 runs:
   - { label: Systèmes, projects: 'PaxOS, 42sh' }
   - { label: Web et IA, projects: 'AREA, Sensai' }
