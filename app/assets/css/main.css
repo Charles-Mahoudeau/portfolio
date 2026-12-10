@@ -159,6 +159,16 @@
     color-scheme: dark;
   }
 
+  /*
+   * Repeats the rule above on purpose: Samsung Internet skips its forced dark mode on sites
+   * that have a prefers-color-scheme: dark rule, taking it as a sign of a dark theme of their own.
+   */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+    }
+  }
+
   html {
     background-color: var(--color-ink);
     color: var(--color-fg);

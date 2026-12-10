@@ -25,6 +25,18 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  app: {
+    head: {
+      meta: [
+        // The site is dark only. Declared in the head, before any stylesheet loads, so browsers
+        // with a forced dark mode (Samsung Internet, Chrome's auto dark) leave the colors alone.
+        { name: 'color-scheme', content: 'dark' },
+        // The browser bar matches the page: --color-ink in main.css.
+        { name: 'theme-color', content: '#06070a' },
+      ],
+    },
+  },
+
   site: {
     url: 'https://mahoudeau.eu',
     name: 'Charles Mahoudeau',
