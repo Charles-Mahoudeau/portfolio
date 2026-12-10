@@ -33,7 +33,7 @@ async function copy() {
   <section id="contact" aria-labelledby="contact-title" class="mt-16 bg-hazard text-ink">
     <div aria-hidden="true" class="h-3.5 hazard-stripes" />
     <div class="mx-auto max-w-page px-6 pt-20 pb-14 md:px-12">
-      <h2 id="contact-title" class="font-mono text-label">{{ t('home.contact.title') }}</h2>
+      <h2 id="contact-title" class="text-subtitle font-medium">{{ t('home.contact.title') }}</h2>
       <div
         class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-y-2 border-ink py-7"
       >
