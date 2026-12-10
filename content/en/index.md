@@ -1,11 +1,11 @@
 ---
 title: Charles Mahoudeau, software engineer
-description: 'Software engineering student at Epitech. I work on systems and AI: an OS for a phone, a game engine, an offline math tutor.'
+description: 'Software engineering student at Epitech. I work on systems and AI: an OS for a phone, a game engine, AI integrations.'
 hero:
   title:
     - Software engineer,
     - student at Epitech.
-  lead: 'I work on systems and AI: an OS for a phone, a game engine, an offline math tutor.'
+  lead: 'I work on systems and AI: an OS for a phone, a game engine, AI integrations.'
 about:
   lead: I like to understand a system down to the hardware it runs on.
 toolbox:

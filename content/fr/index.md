@@ -1,11 +1,11 @@
 ---
 title: Charles Mahoudeau, ingénieur logiciel
-description: 'Étudiant ingénieur logiciel à Epitech. Je travaille sur des systèmes et de l’IA : un OS pour téléphone, un moteur de jeu, un tuteur de maths hors ligne.'
+description: 'Étudiant ingénieur logiciel à Epitech. Je travaille sur des systèmes et de l’IA : un OS pour téléphone, un moteur de jeu, des intégrations d’IA.'
 hero:
   title:
     - Ingénieur logiciel,
     - étudiant à Epitech.
-  lead: 'Je travaille sur des systèmes et de l’IA : un OS pour téléphone, un moteur de jeu, un tuteur de maths hors ligne.'
+  lead: 'Je travaille sur des systèmes et de l’IA : un OS pour téléphone, un moteur de jeu, des intégrations d’IA.'
 about:
   lead: J’aime comprendre un système jusqu’au matériel sur lequel il tourne.
 toolbox:
