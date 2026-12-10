@@ -14,6 +14,6 @@ useSeoMeta({ title: () => page.value?.title, description: () => page.value?.desc
 <template>
   <main class="mx-auto max-w-3xl px-6 py-24">
     <ContentRenderer v-if="page" :value="page" class="prose" />
-    <p class="mt-8 text-sm text-neutral-500">{{ $t('home.wip') }}</p>
+    <p class="mt-8 font-mono text-label text-fg-subtle">{{ $t('home.wip') }}</p>
   </main>
 </template>

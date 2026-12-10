@@ -31,6 +31,16 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
 
+  fonts: {
+    defaults: { subsets: ['latin', 'latin-ext'] },
+    // `global` because Tailwind reads families through CSS variables, which the module cannot detect.
+    families: [
+      { name: 'Goldman', weights: [700], global: true },
+      { name: 'IBM Plex Sans', weights: [400, 500], global: true },
+      { name: 'Share Tech Mono', weights: [400], global: true },
+    ],
+  },
+
   compatibilityDate: '2026-12-10',
 
   future: {

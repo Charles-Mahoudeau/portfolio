@@ -4,8 +4,9 @@ const head = useLocaleHead()
 
 <template>
   <Html :lang="head.htmlAttrs.lang" :dir="head.htmlAttrs.dir">
-    <Body class="bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <Body>
       <NuxtPage />
+      <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-50 scanlines" />
     </Body>
   </Html>
 </template>
