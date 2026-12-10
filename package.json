@@ -23,7 +23,6 @@
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
-    "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/seo": "^6.1.0",
     "@tailwindcss/vite": "^4.3.5",

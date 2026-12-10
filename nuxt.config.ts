@@ -5,7 +5,6 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/test-utils/module',
-    '@nuxtjs/color-mode',
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/image',
@@ -30,10 +29,6 @@ export default defineNuxtConfig({
 
   sitemap: {
     zeroRuntime: true,
-  },
-
-  colorMode: {
-    classSuffix: '',
   },
 
   compatibilityDate: '2026-12-10',
