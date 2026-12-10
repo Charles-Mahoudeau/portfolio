@@ -1,11 +1,11 @@
 ---
 title: Charles Mahoudeau, ingénieur logiciel
-description: 'Étudiant ingénieur logiciel à Epitech. Je travaille sur des systèmes : un OS pour téléphone, un moteur de jeu, un shell Unix.'
+description: 'Étudiant ingénieur logiciel à Epitech. Je travaille sur des systèmes et de l’IA : un OS pour téléphone, un moteur de jeu, un tuteur de maths hors ligne.'
 hero:
   title:
     - Ingénieur logiciel,
     - étudiant à Epitech.
-  lead: 'Je travaille sur des systèmes : un OS pour téléphone, un moteur de jeu, un shell Unix.'
+  lead: 'Je travaille sur des systèmes et de l’IA : un OS pour téléphone, un moteur de jeu, un tuteur de maths hors ligne.'
 about:
   lead: J’aime comprendre un système jusqu’au matériel sur lequel il tourne.
 toolbox:
@@ -19,6 +19,7 @@ runs:
   - { label: Web et IA, projects: 'AREA, Sensai' }
   - { label: Moteurs de jeu, projects: 'AYLO, R-Type' }
 journey:
+  - { when: '2015', what: Mes premières lignes de code. }
   - {
       when: Depuis août 2023,
       what: 'Ingénieur logiciel embarqué freelance chez Paxo, sur PaxOS, le système d’exploitation du PaxoPhone.',
@@ -30,7 +31,7 @@ journey:
     }
   - {
       when: Depuis février 2026,
-      what: 'Assistant pédagogique à Epitech, un stage qui a été renouvelé.',
+      what: 'AER (assistant pédagogique) à Epitech : j’encadre, j’aide et j’évalue les étudiants. Un stage qui a été renouvelé.',
     }
   - {
       when: Aujourd’hui,
@@ -41,6 +42,6 @@ journey:
 
 Je suis en formation d’ingénieur logiciel à Epitech. J’écris surtout du C et du C++, avec du TypeScript ou du Python quand le projet l’exige.
 
-En dehors des cours, je développe le site de La Nuit Blanche, une association étudiante qui organise des soirées jeux, et je fais tourner des serveurs de jeu communautaires sur mon propre VPS. Je suis aussi assistant pédagogique à Epitech, où j’aide d’autres étudiants à se débloquer.
+En dehors des cours, je développe le site de La Nuit Blanche, une association étudiante qui organise des soirées jeux, et je fais tourner des serveurs de jeu communautaires sur mon propre VPS. Je suis aussi AER à Epitech, un assistant pédagogique étudiant. Le rôle est proche de celui d’un enseignant, à la façon d’Epitech : j’encadre les étudiants sur leurs projets, je les aide quand ils bloquent et j’évalue leur travail.
 
 En 2025, j’ai passé six mois en stage de développeur full-stack chez AlloVoisins : j’ai construit des outils de back-office et traduit le site et deux applications mobiles.
