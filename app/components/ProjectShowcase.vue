@@ -7,7 +7,7 @@ const { projects, label } = defineProps<{
   label: string
 }>()
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const number = (i: number) => String(i + 1).padStart(2, '0')
 const description = (p: ProjectsCollectionItem) => p.description[locale.value as 'fr' | 'en']
 const linkClass =
@@ -40,8 +40,9 @@ const tabs = computed(() => projects.map((p) => ({ value: p.stem, label: p.name 
         </UiTerminalPanel>
         <ul v-if="projects[index].links?.length" class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           <li v-for="link in projects[index].links" :key="link.url">
-            <a :href="link.url" :class="linkClass"
-              >{{ link.label }} <span aria-hidden="true">↗</span></a
+            <a :href="link.url" target="_blank" rel="noopener" :class="linkClass"
+              >{{ link.label }} <span aria-hidden="true">↗</span
+              ><span class="sr-only"> {{ t('newTab') }}</span></a
             >
           </li>
         </ul>
@@ -60,8 +61,9 @@ const tabs = computed(() => projects.map((p) => ({ value: p.stem, label: p.name 
       <p class="mt-3 text-body text-fg-muted">{{ description(p) }}</p>
       <ul v-if="p.links?.length" class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <li v-for="link in p.links" :key="link.url">
-          <a :href="link.url" :class="linkClass"
-            >{{ link.label }} <span aria-hidden="true">↗</span></a
+          <a :href="link.url" target="_blank" rel="noopener" :class="linkClass"
+            >{{ link.label }} <span aria-hidden="true">↗</span
+            ><span class="sr-only"> {{ t('newTab') }}</span></a
           >
         </li>
       </ul>

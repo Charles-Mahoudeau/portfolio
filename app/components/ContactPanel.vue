@@ -57,10 +57,13 @@ async function copy() {
           <a
             :href="link.href"
             :hreflang="link.hreflang"
+            target="_blank"
+            rel="noopener"
             class="block py-2 underline-offset-6 hover:underline"
           >
             <span class="block font-mono text-label">{{ link.label }}</span>
             <span class="mt-2 block text-subtitle">{{ link.value }}</span>
+            <span class="sr-only">{{ t('newTab') }}</span>
           </a>
         </li>
       </ul>
