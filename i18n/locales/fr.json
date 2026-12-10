@@ -28,7 +28,8 @@
       "backToTop": "Haut de page",
       "cv": "CV",
       "cvFormat": "PDF"
-    }
+    },
+    "ogImageAlt": "Charles Mahoudeau : ingénieur logiciel, étudiant à Epitech. Je travaille sur des systèmes et de l’IA."
   },
   "newTab": "(s’ouvre dans un nouvel onglet)"
 }

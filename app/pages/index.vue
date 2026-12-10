@@ -12,7 +12,21 @@ const { data: projects } = await useAsyncData('featured-projects', () =>
   queryCollection('projects').where('featured', '=', true).order('order', 'ASC').all(),
 )
 
-useSeoMeta({ title: () => page.value?.title, description: () => page.value?.description })
+useSeoMeta({
+  title: () => page.value?.title,
+  // The title already starts with my name: no "| Charles Mahoudeau" suffix.
+  titleTemplate: '%s',
+  description: () => page.value?.description,
+  // Static previews of the hero, one per language (public/og/).
+  ogImage: () => ({
+    url: `/og/${locale.value}.png`,
+    width: 1200,
+    height: 630,
+    type: 'image/png',
+    alt: t('home.ogImageAlt'),
+  }),
+  twitterCard: 'summary_large_image',
+})
 
 // The domain lines step to the right, ending on the accent; class names stay literal for Tailwind.
 const runStyles = ['text-fg', 'text-fg-faint md:pl-24 lg:pl-40', 'text-hazard md:pl-48 lg:pl-80']

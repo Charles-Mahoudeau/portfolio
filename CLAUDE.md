@@ -8,7 +8,7 @@ Personal portfolio of Charles Mahoudeau. Static site built with Nuxt, served by 
 - pnpm 12 (`packageManager`), Node 26 (`.nvmrc`).
 - TypeScript 6. Do not move to TypeScript 7 yet: `vue-tsc` and `typescript-eslint` do not support it (Renovate is capped too).
 - Tailwind CSS v4: CSS-first config in `app/assets/css/main.css`, no `tailwind.config`. The site is dark only: there is no light theme and no color-mode module.
-- Modules: `@nuxt/content` v3, `@nuxtjs/i18n`, `@nuxt/image`, `@nuxt/icon`, `@nuxt/fonts`, `@nuxtjs/seo` (sitemap, robots, schema.org; OG images are disabled until a renderer and template exist).
+- Modules: `@nuxt/content` v3, `@nuxtjs/i18n`, `@nuxt/image`, `@nuxt/icon`, `@nuxt/fonts`, `@nuxtjs/seo` (sitemap, robots, schema.org; the OG image module is disabled until a renderer and template exist; the home page uses static previews in `public/og/`).
 - Lint with `@nuxt/eslint` (flat config, stylistic rules off) and format with Prettier (+ Tailwind class sorting).
 - Tests: Vitest with two projects. `test/unit` runs in Node; `test/nuxt` runs in the Nuxt environment (`mountSuspended`).
 

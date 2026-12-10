@@ -30,7 +30,22 @@ export default defineNuxtConfig({
     name: 'Charles Mahoudeau',
   },
 
-  // Re-enable once an OG image renderer and template exist.
+  // Who the site is about: links the pages to my profiles in search results.
+  schemaOrg: {
+    identity: {
+      type: 'Person',
+      name: 'Charles Mahoudeau',
+      jobTitle: 'Software engineer',
+      email: 'charles@mahoudeau.eu',
+      sameAs: [
+        'https://github.com/Charles-Mahoudeau',
+        'https://www.linkedin.com/in/charles-mahoudeau/',
+      ],
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Epitech', url: 'https://www.epitech.eu' },
+    },
+  },
+
+  // Re-enable once an OG image renderer and template exist; the home page uses static images.
   ogImage: {
     enabled: false,
   },

@@ -28,7 +28,8 @@
       "backToTop": "Back to top",
       "cv": "Résumé",
       "cvFormat": "PDF, in French"
-    }
+    },
+    "ogImageAlt": "Charles Mahoudeau: software engineer, student at Epitech. I work on systems and AI."
   },
   "newTab": "(opens in a new tab)"
 }
