@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const { contact } = useAppConfig()
+const [emailUser, emailDomain] = contact.email.split('@')
 
 const copied = ref(false)
 let reset: ReturnType<typeof setTimeout> | undefined
@@ -21,10 +22,11 @@ async function copy() {
       <div
         class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-y-2 border-ink py-7"
       >
+        <!-- Narrow screens break after the @, never inside a word. -->
         <a
           :href="`mailto:${contact.email}`"
-          class="font-display text-statement font-bold break-all underline-offset-8 hover:underline"
-          >{{ contact.email }}</a
+          class="font-display text-statement font-bold underline-offset-8 hover:underline"
+          >{{ emailUser }}@<wbr />{{ emailDomain }}</a
         >
         <button
           type="button"
